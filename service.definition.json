@@ -1,0 +1,26 @@
+{
+	"org": "$HZN_ORG_ID",
+	"label": "$SERVICE_NAME for $ARCH",
+	"description": "A service to deploy MongoDB with Open Horizon",
+	"documentation": "https://github.com/open-horizon-services/service-mongodb/blob/main/README.md",
+	"url": "$SERVICE_NAME",
+	"version": "$SERVICE_VERSION",
+	"arch": "$ARCH",
+	"public": true,
+	"sharable": "singleton",
+	"requiredServices": [],
+	"userInput": [],
+	"deployment": {
+		"services": {
+			"$SERVICE_NAME": {
+				"image": "$DOCKER_IMAGE_BASE:$DOCKER_IMAGE_VERSION",
+				"ports": [
+					{ "HostIP": "0.0.0.0", "HostPort": "27017:27017/tcp" }
+				],
+				"binds": [
+					"$DOCKER_VOLUME_NAME:/data/db"
+				]
+			}
+		}
+   }
+}
